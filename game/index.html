@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberlight Duel — a lantern-keepers' card game</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="app">
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-glow" aria-hidden="true"></div>
+    <div class="title-lanterns" aria-hidden="true">
+      <span class="lantern l-ember"></span><span class="lantern l-tide"></span>
+      <span class="lantern l-thorn"></span><span class="lantern l-gloam"></span>
+    </div>
+    <h1 class="game-title">EMBERLIGHT<br><span>DUEL</span></h1>
+    <p class="tagline">Two lantern-keepers. Four schools of light. One flame left standing.</p>
+    <div class="title-cards" id="title-cards" aria-hidden="true"></div>
+    <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="easy">Kindling<small>gentle rival · 20 life</small></button>
+      <button class="diff-btn selected" data-diff="normal">Lantern<small>a fair duel · 24 life</small></button>
+      <button class="diff-btn" data-diff="hard">Inferno<small>ruthless rival · 28 life</small></button>
+    </div>
+    <div class="title-actions">
+      <button id="btn-play" class="big-btn">Light the Lanterns — Play</button>
+      <button id="btn-how" class="ghost-btn">How to play</button>
+    </div>
+    <p class="title-foot">Mouse or keys 1–7 · E ends turn · Esc cancels · M mutes</p>
+  </section>
+
+  <!-- Duel table -->
+  <section id="screen-game" class="screen hidden">
+    <div id="table-wrap">
+      <div id="table">
+        <div id="opp-row" class="hero-row"></div>
+        <div id="opp-lane" class="lane" aria-label="Rival creatures"></div>
+        <div id="midline">
+          <span id="turn-banner">Your turn</span>
+          <span id="combo-meter" title="Resonance: playing a second card of the same school in one turn strengthens it"></span>
+          <span id="hint-line"></span>
+        </div>
+        <div id="player-lane" class="lane" aria-label="Your creatures"></div>
+        <div id="player-row" class="hero-row"></div>
+      </div>
+      <aside id="sidebar">
+        <div id="side-head">
+          <span class="side-title">Duel log</span>
+          <span class="side-btns">
+            <button id="btn-mute" class="icon-btn" title="Mute (M)">♪</button>
+            <button id="btn-help2" class="icon-btn" title="How to play">?</button>
+            <button id="btn-concede" class="icon-btn wide" title="Concede">Concede</button>
+          </span>
+        </div>
+        <div id="intent-box"></div>
+        <div id="log" aria-live="polite"></div>
+        <div id="glossary-mini"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-art" aria-hidden="true"></div>
+    <h1 id="end-title">Victory</h1>
+    <p id="end-sub"></p>
+    <div id="end-stats"></div>
+    <div class="title-actions">
+      <button id="btn-again" class="big-btn">Duel again</button>
+      <button id="btn-menu" class="ghost-btn">Back to title</button>
+    </div>
+  </section>
+
+  <!-- How to play overlay -->
+  <div id="overlay-how" class="overlay hidden" role="dialog" aria-label="How to play">
+    <div class="overlay-card">
+      <h2>How to play</h2>
+      <div class="how-cols">
+        <div>
+          <h3>The duel</h3>
+          <p>Reduce the rival keeper <b>Marrow</b> from 24 life to 0 before your own flame gutters out. You each draw from a 30-card deck of lantern-spirits and spells.</p>
+          <p>Each turn your <b>energy</b> refills and grows by one (up to 10). Spend it to play cards from your hand: click a glowing card. Creatures need a turn to wake unless they are <b>Swift</b>.</p>
+          <p>Click one of your ready creatures, then click a target. Creatures trade damage both ways; heroes only take it. If a <b>Guard</b> creature stands in the way, your attacks must go through it first — spells slip past.</p>
+        </div>
+        <div>
+          <h3>Resonance &amp; schools</h3>
+          <p>Four schools, each with its own colour and sigil:</p>
+          <ul class="school-list" id="how-schools"></ul>
+          <p>Play a <b>second card of the same school</b> in one turn and it <b>resonates</b>: creatures arrive +1/+1, spells hit or mend for +1. Chain three and the bonus grows. Holding a card for next turn's combo is often worth more than playing it now.</p>
+        </div>
+        <div>
+          <h3>Keywords</h3>
+          <ul class="kw-list">
+            <li><b>Guard</b> — enemy attacks must target this first.</li>
+            <li><b>Swift</b> — can attack the turn it is played.</li>
+            <li><b>Drain</b> — damage it deals heals your hero.</li>
+            <li><b>Spark</b> — a small effect the moment it arrives.</li>
+            <li><b>Frozen</b> — cannot attack on its next turn.</li>
+          </ul>
+          <h3>Keys</h3>
+          <p><b>1–7</b> pick a hand card · <b>E</b> or <b>Space</b> end turn · <b>Esc</b> cancel · <b>M</b> mute. Watch Marrow's <b>intent</b> in the log panel — it never lies.</p>
+        </div>
+      </div>
+      <button id="btn-how-close" class="big-btn">Back to the table</button>
+    </div>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
